@@ -1,0 +1,38 @@
+{
+    "ts-node": {
+        "esm": true,
+        "experimentalSpecifierResolution": "node"
+    },
+    "compilerOptions": {
+        "moduleResolution": "node",
+        "module": "ESNext",
+        "target": "es2022",
+        "lib": [
+            "es2022",
+            "dom"
+        ],
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "types": [
+            "node",
+            "@wdio/cucumber-framework",
+            "expect-webdriverio",
+            "@wdio/globals/types"
+        ],
+        "skipLibCheck": true,
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
+        "resolveJsonModule": true,
+        "esModuleInterop": true,
+        "isolatedModules": true,
+        "strict": false,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true
+    },
+    "include": [
+        "e2e/**/*.ts",
+        "test",
+        "wdio.conf.ts"
+    ]
+}

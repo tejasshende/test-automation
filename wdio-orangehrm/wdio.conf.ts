@@ -164,16 +164,11 @@ export const config: Options.Testrunner = {
              **/
 
             maxInstances: 5,
-            // browserName: 'chrome',
-            // "goog:chromeOptions": {
-            //     //checking the headlessFlag and depending on that the config would be launched
-            //     "args": headlessFlag.toUpperCase() === "Y" ? ["--disable-web-security", "--headless", "--disable-dev-shm-usage", "--no-sandbox", "--window-size=1920,1080"] : ["--disable-web-security", "--window-size=1920,1080"]
-            // },
-            browserName: 'firefox',
-            // "moz:firefoxOptions:": {
-            //     //checking the headlessFlag and depending on that the config would be launched
-            //     "args": headlessFlag.toUpperCase() === "Y" ? ["--disable-web-security", "--headless", "--disable-dev-shm-usage", "--no-sandbox", "--window-size=1920,1080"] : ["--disable-web-security", "--window-size=1920,1080"]
-            // },
+            browserName: 'chrome',
+            "goog:chromeOptions": {
+                //checking the headlessFlag and depending on that the config would be launched
+                "args": headlessFlag.toUpperCase() === "Y" ? ["--disable-web-security", "--headless", "--disable-dev-shm-usage", "--no-sandbox", "--window-size=1920,1080"] : ["--disable-web-security", "--window-size=1920,1080"]
+            },
             acceptInsecureCerts: true,
             timeouts: { implicit: 100000, pageLoad: 1000000, script: 700000 },
             // timeouts: { implicit: 1000, pageLoad: 1000, script: 7000 },
@@ -234,7 +229,15 @@ export const config: Options.Testrunner = {
     // Services take over a specific job you don't want to take care of. They enhance
     // your test setup with almost no effort. Unlike plugins, they don't add new
     // commands. Instead, they hook themselves up into the test process.
-    services: ['selenium-standalone'],
+    // Explicitly disable Edge/Firefox downloads because the default Selenium Standalone
+    // config tries to fetch chromiumedge from the Azure CDN, which fails in this environment.
+    services: [['selenium-standalone', {
+        drivers: {
+            chrome: true,
+            firefox: false,
+            chromiumedge: false
+        }
+    }]],
 
     // Framework you want to run your specs with.
     // The following are supported: Mocha, Jasmine, and Cucumber
